@@ -1,0 +1,86 @@
+
+GREEDY ALGORITHM
+Q1) Problem Description
+You are given two integer arrays Fuel and Cost, each of length N, representing N fuel stops placed on a circular track.
+•	Fuel[i] indicates the amount of fuel available at stop i.
+•	Cost[i] indicates the fuel required to travel from stop i to the next stop (i + 1), following a clockwise direction.
+•	The last stop connects back to the first stop (circular route).
+You start your journey with an empty fuel tank, but the tank has unlimited capacity.
+Your task is to determine the smallest index of a fuel stop from which you can start and successfully complete one full circle without ever running out of fuel.
+If it is not possible, return -1.
+
+Travel Rules
+•	You can only move forward (clockwise).
+•	At each stop, you must first collect the fuel available at that stop.
+•	You must have at least Cost[i] fuel to travel from stop i to stop i + 1.
+
+Input Format
+•	First argument: Integer array Fuel
+•	Second argument: Integer array Cost
+
+Output Format
+•	Return an integer representing the minimum valid starting index
+•	Return -1 if completing the circular route is impossible
+
+Example Input
+Fuel = [3, 1, 2]
+Cost = [2, 2, 2]
+
+Example Output
+0
+Example Explanation
+•	Start at index 0
+o	Collect 3 units of fuel
+o	Spend 2 units to reach stop 1 → remaining fuel = 1
+•	At stop 1
+o	Collect 1 unit → total fuel = 2
+o	Spend 2 units to reach stop 2 → remaining fuel = 0
+•	At stop 2
+o	Collect 2 units → total fuel = 2
+o	Spend 2 units to return to stop 0
+You successfully complete the circuit starting from index 0, which is the minimum valid index.
+
+Constraints
+•	1 ≤ N ≤ 5 × 10^5
+•	Fuel.length == Cost.length
+•	0 ≤ Fuel[i], Cost[i] ≤ 5 × 10^3
+
+Key Concept Used
+•	Greedy Algorithm
+•	Prefix fuel balance
+•	Circular traversal
+ SOLUTION 
+
+
+
+
+
+
+
+
+#include <vector>
+using namespace std;
+
+int canCompleteCircuit(vector<int>& Fuel, vector<int>& Cost) {
+    int totalFuel = 0;
+    int currentFuel = 0;
+    int start = 0;
+
+    for (int i = 0; i < Fuel.size(); i++) {
+        totalFuel += Fuel[i] - Cost[i];
+        currentFuel += Fuel[i] - Cost[i];
+
+        // If fuel becomes negative, reset start
+        if (currentFuel < 0) {
+            start = i + 1;
+            currentFuel = 0;
+        }
+    }
+
+    // If total fuel is insufficient, no solution exists
+    if (totalFuel < 0) {
+        return -1;
+    }
+
+    return start;
+}
